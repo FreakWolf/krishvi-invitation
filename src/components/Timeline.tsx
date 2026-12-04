@@ -1,32 +1,45 @@
+"use client";
+import { Flame, Music, UtensilsCrossed } from "lucide-react";
 import { event } from "../config/event";
-import { Divider, HarmoniumIcon, KalashIcon, ThaliIcon } from "./Art";
+import { Divider } from "./Art";
+import Photo, { type PhotoKey } from "./Photo";
 import Reveal from "./Reveal";
 
-const icons = { puja: KalashIcon, kirtan: HarmoniumIcon, bhoj: ThaliIcon } as const;
+const meta: Record<string, { photo: PhotoKey; Icon: typeof Flame; num: string }> = {
+  puja: { photo: "arcana", Icon: Flame, num: "१" },
+  kirtan: { photo: "taal", Icon: Music, num: "२" },
+  bhoj: { photo: "bhoj", Icon: UtensilsCrossed, num: "३" },
+};
 
 export default function Timeline() {
   return (
-    <section className="bg-cream px-5 py-16" aria-labelledby="tl-h">
-      <Reveal className="text-center">
-        <h2 id="tl-h" className="gold-text font-serif text-3xl font-bold">कार्यक्रम की रूपरेखा</h2>
-        <Divider className="mx-auto mt-2 w-40" />
-        <p className="mt-2 text-sm text-maroon/80">{event.date.display}</p>
+    <section className="relative overflow-hidden bg-[#3b1414] px-5 py-20" aria-labelledby="tl-h">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(196,154,69,.18),transparent_60%)]" />
+      <Reveal className="relative text-center">
+        <p className="font-serif text-sm tracking-[0.3em] text-gold">{event.date.display}</p>
+        <h2 id="tl-h" className="foil mt-2 font-serif text-3xl font-bold md:text-4xl">कार्यक्रम की रूपरेखा</h2>
+        <Divider className="mx-auto mt-3 w-40" />
       </Reveal>
 
-      <ol className="relative mx-auto mt-10 max-w-md md:grid md:max-w-5xl md:grid-cols-3 md:gap-6">
-        <span aria-hidden className="absolute bottom-6 left-[2.35rem] top-6 w-0.5 md:hidden bg-gradient-to-b from-gold via-gold to-gold/30" />
+      <ol className="relative mx-auto mt-12 grid max-w-md gap-10 md:max-w-5xl md:grid-cols-3 md:gap-7">
         {event.schedule.map((s, i) => {
-          const Icon = icons[s.icon];
+          const { photo, Icon, num } = meta[s.icon];
           return (
-            <li key={s.title} className="relative mb-8 last:mb-0 md:mb-0">
-              <Reveal delay={i * 0.1} className="flex items-start gap-4 md:h-full md:flex-col md:items-center md:gap-0 md:text-center">
-                <div className="relative z-10 grid h-[4.75rem] w-[4.75rem] shrink-0 place-items-center rounded-full border-2 border-gold bg-ivory shadow-md">
-                  <Icon className="h-12 w-12" />
-                </div>
-                <div className="card-royal mt-1 flex-1 rounded-xl px-4 py-3 md:mt-4 md:w-full md:py-5">
-                  <p className="text-sm font-semibold tracking-wide text-forest">{s.label}</p>
-                  <p className="mt-0.5 font-serif text-xl font-bold text-maroon">{s.title}</p>
-                </div>
+            <li key={s.title} className="relative">
+              {i < event.schedule.length - 1 && <span aria-hidden className="absolute -bottom-10 left-1/2 h-10 w-px bg-gradient-to-b from-gold to-transparent md:hidden" />}
+              <Reveal delay={i * 0.12}>
+                <article className="group overflow-hidden rounded-2xl border border-gold/70 bg-ivory shadow-[0_18px_40px_-16px_rgba(0,0,0,.7)] transition-transform duration-500 hover:-translate-y-1.5">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Photo name={photo} sizes="(max-width: 768px) 90vw, 330px" className="transition-transform duration-700 group-hover:scale-105" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#3b1414]/55 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-gold bg-[#3b1414]/80 text-[#f0d58a] backdrop-blur-sm"><Icon className="h-5 w-5" aria-hidden /></span>
+                    <span aria-hidden className="absolute right-4 top-2 font-serif text-4xl font-bold text-white/70">{num}</span>
+                  </div>
+                  <div className="relative px-5 pb-7 pt-9 text-center">
+                    <p className="btn-gold absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-bold tracking-wide">{s.label}</p>
+                    <h3 className="font-serif text-xl font-bold text-maroon">{s.title}</h3>
+                  </div>
+                </article>
               </Reveal>
             </li>
           );

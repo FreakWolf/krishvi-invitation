@@ -25,6 +25,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.goto("http://localhost:3111/", { waitUntil: "networkidle0" });
 
     ok(`[${label}] no audio before click`, (await page.evaluate(() => window.__plays.length)) === 0);
+    await sleep(3800);
     await page.screenshot({ path: `shot-${label}-welcome.png` });
     await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => b.textContent.includes("आमंत्रण खोलें")).click());
     await sleep(1500);
@@ -61,7 +62,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(`[${label}] unmute works`, await page.evaluate(() => !window.__audios.find((a) => a.src.includes("flute")).muted));
 
     // links
-    const maps = await page.$$eval("a", (as) => as.filter((a) => a.textContent.includes("मानचित्र")).map((a) => [a.href, a.target, a.rel]));
+    const maps = await page.$$eval("a", (as) => as.filter((a) => a.href.includes("maps.app.goo.gl")).map((a) => [a.href, a.target, a.rel]));
     ok(`[${label}] maps link`, maps[0] && maps[0][0] === "https://maps.app.goo.gl/4N1iQYqsrtUiNJoo6" && maps[0][1] === "_blank", JSON.stringify(maps));
     const wa = await page.$$eval("a", (as) => as.filter((a) => a.textContent.includes("WhatsApp पर शेयर")).map((a) => a.href));
     ok(`[${label}] whatsapp share`, wa[0]?.startsWith("https://wa.me/?text=") && decodeURIComponent(wa[0]).includes("https://krishvi-invitation.vercel.app/") && decodeURIComponent(wa[0]).includes("प्रातः 09:00 बजे से"), decodeURIComponent(wa[0] || "").slice(0, 120));
@@ -83,6 +84,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.evaluate(() => document.getElementById("invitation").scrollIntoView());
     await sleep(1600);
     await page.screenshot({ path: `shot-${label}-invitation.png` });
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); } window.scrollTo(0, 0); });
+    await sleep(800);
+    await page.screenshot({ path: `shot-${label}-full.png`, fullPage: true });
     ok(`[${label}] no console errors`, errors.length === 0, errors.join(" || ").slice(0, 300));
     await page.close();
   }

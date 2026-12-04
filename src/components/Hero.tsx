@@ -1,74 +1,61 @@
 "use client";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { event } from "../config/event";
-import { Bell, Cradle, Ganesha, Garland, Mandala, TempleArch, Diya } from "./Art";
+import { ArchFrame, GarlandBand, Medallion } from "./Frames";
+import Photo from "./Photo";
 
-export default function Hero({ opened, onOpen }: { opened: boolean; onOpen: () => void }) {
+const rise = (delay: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease: "easeOut" as const } });
+
+/** Full-screen welcome overlay. It zooms and fades away when the invitation opens. */
+export default function Hero({ onOpen }: { onOpen: () => void }) {
   return (
-    <section aria-label="स्वागत" className="relative flex min-h-[100svh] items-start justify-center overflow-hidden paper">
-      {/* background mandala */}
-      <Mandala className="spin-slow pointer-events-none absolute left-1/2 top-[34%] h-[130vw] max-h-[900px] w-[130vw] max-w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-[.13]" />
-
-      {/* temple arch frame */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-full max-h-[1000px] w-[min(94vw,520px)] lg:w-[560px] -translate-x-1/2" aria-hidden>
-        <TempleArch className="h-full w-full" />
-        <Bell className="absolute left-[12%] top-[13rem] w-6 sm:w-8" />
-        <Bell className="absolute right-[12%] top-[13rem] w-6 sm:w-8" delay={1.2} />
-        <Bell className="absolute left-[24%] top-[12rem] w-5 sm:w-6" delay={0.6} />
-        <Bell className="absolute right-[24%] top-[12rem] w-5 sm:w-6" delay={1.8} />
-      </div>
-
-      {/* soft golden glow behind the name */}
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[22rem] h-72 w-72 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,213,138,.45),transparent_65%)] glow" />
-
-      {/* decorative cradle with diyas */}
-      <div aria-hidden className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-end gap-3 opacity-95">
-        <Diya className="w-9" />
-        <Cradle className="w-28 sm:w-32" />
-        <Diya className="w-9" />
-      </div>
-
-      <Garland className="pointer-events-none absolute left-1/2 top-[6.5rem] w-[min(80vw,440px)] -translate-x-1/2" />
-
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8 pb-36 pt-[12.5rem] text-center">
-        <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="font-serif text-lg font-semibold text-maroon sm:text-xl">
-          {event.blessing}
-        </motion.p>
-
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.2 }} className="mt-2 w-[min(11rem,19svh)] min-w-28">
-          <Ganesha className="h-auto w-full drop-shadow-[0_6px_14px_rgba(143,106,34,.35)]" />
+    <motion.section
+      aria-label="स्वागत"
+      exit={{ opacity: 0, scale: 1.12, filter: "blur(10px)", transition: { duration: 1.2, ease: "easeInOut" } }}
+      className="fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-[#3b1414]"
+    >
+      <div className="relative min-h-full overflow-hidden">
+        {/* slow-moving marigold backdrop */}
+        <motion.div aria-hidden className="absolute inset-0" animate={{ scale: [1, 1.12] }} transition={{ duration: 30, ease: "linear", repeat: Infinity, repeatType: "reverse" }}>
+          <Photo name="marigold" sizes="100vw" priority className="opacity-40" />
         </motion.div>
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(90,30,30,.35),rgba(28,7,7,.94)_78%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[26px] border border-gold/60 sm:inset-5" />
+        <div aria-hidden className="pointer-events-none absolute inset-[18px] rounded-[20px] border border-gold/25 sm:inset-8" />
 
-        <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 1 }} className="mt-1 font-serif text-2xl font-bold text-maroon sm:text-3xl">
-          {event.title}
-        </motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 1 }} className="mt-2 text-sm text-maroon/80 sm:text-base">
-          {event.tagline}
-        </motion.p>
+        <GarlandBand className="absolute inset-x-0 top-0 z-10 h-[5.5rem] sm:h-28" />
 
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 1 }} className="my-1">
-          <p className="gold-text font-display text-[clamp(2.4rem,12vw,4.6rem)] font-black leading-tight tracking-[0.08em]">{event.babyName}</p>
-        </motion.div>
+        <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-xl flex-col items-center justify-center px-6 pb-8 pt-28 text-center">
+          <motion.p {...rise(0.2)} className="font-serif text-lg font-semibold text-[#f0d58a] sm:text-xl">{event.blessing}</motion.p>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }} className="font-serif text-base font-semibold text-forest sm:text-lg">
-          {event.date.display}
-        </motion.p>
+          <motion.div initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.35, ease: "easeOut" }} className="relative mt-4">
+            <ArchFrame name="ganesha" priority sizes="(max-width: 640px) 52vw, 260px" className="aspect-[3/4] w-[min(52vw,15rem,27svh)]" />
+            <Medallion name="diya" position="42% 50%" className="absolute -bottom-3 -left-8 h-[4.25rem] w-[4.25rem] sm:-left-12 sm:h-20 sm:w-20" />
+            <Medallion name="diya" position="42% 50%" className="absolute -bottom-3 -right-8 h-[4.25rem] w-[4.25rem] sm:-right-12 sm:h-20 sm:w-20" />
+          </motion.div>
 
-        {!opened ? (
-          <motion.button
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 0.8 }}
-            whileTap={{ scale: 0.96 }} onClick={onOpen}
-            className="btn-gold mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-8 py-3 font-serif text-lg font-bold"
-          >
-            <Diya className="h-6 w-6" /> आमंत्रण खोलें
+          <motion.h1 {...rise(0.7)} className="mt-5 font-serif text-xl font-bold text-ivory sm:text-2xl">{event.title}</motion.h1>
+          <motion.p {...rise(0.85)} className="mt-1.5 text-sm text-[#ead9b8]/85 sm:text-base">{event.tagline}</motion.p>
+
+          <h2 className="foil mt-2 font-display text-[clamp(2.4rem,min(13vw,9.5svh),4.8rem)] font-black leading-tight tracking-[0.1em]" aria-label={event.babyName}>
+            {event.babyName.split("").map((ch, i) => (
+              <motion.span key={i} aria-hidden className="inline-block" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1 + i * 0.09, ease: "easeOut" }}>
+                {ch}
+              </motion.span>
+            ))}
+          </h2>
+
+          <motion.div {...rise(1.8)} className="mt-1 flex items-center gap-3 font-serif text-base font-semibold text-[#ead9b8] sm:text-lg">
+            <span aria-hidden className="h-px w-8 bg-gold/70" />
+            {event.date.display}
+            <span aria-hidden className="h-px w-8 bg-gold/70" />
+          </motion.div>
+
+          <motion.button {...rise(2.1)} whileTap={{ scale: 0.96 }} onClick={onOpen} className="btn-gold shine mt-5 inline-flex min-h-12 items-center rounded-full px-9 py-3 font-serif text-lg font-bold">
+            आमंत्रण खोलें
           </motion.button>
-        ) : (
-          <motion.a href="#invitation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-5 flex flex-col items-center text-sm text-maroon" aria-label="नीचे आमंत्रण देखें">
-            <ChevronDown className="h-6 w-6 animate-bounce text-gold" />
-          </motion.a>
-        )}
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

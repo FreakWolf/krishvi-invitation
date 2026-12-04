@@ -40,7 +40,7 @@ export const event = {
 
   /** `start` / `end` are 24h "HH:MM" and drive the calendar entry. `end` is optional. */
   schedule: [
-    { icon: "puja", label: "09:00 AM – 11:00 AM", title: "शुभ नामकरण संस्कार एवं पूजा", start: "09:00", end: "11:00" },
+    { icon: "puja", label: "09:00 AM – 11:00 AM", title: "शुभ नामकरण एवं पूजा", start: "09:00", end: "11:00" },
     { icon: "kirtan", label: "12:00 PM – 01:00 PM", title: "भजन एवं कीर्तन", start: "12:00", end: "13:00" },
     { icon: "bhoj", label: "01:20 PM onwards", title: "स्नेह भोज", start: "13:20", end: "15:00" },
   ] as const,
@@ -56,7 +56,7 @@ export const event = {
       "Karnataka 560032",
     ],
     mapsUrl: "https://maps.app.goo.gl/4N1iQYqsrtUiNJoo6",
-    mapsButton: "मानचित्र में स्थान देखें",
+    mapsButton: "Google Maps पर दिशा देखें",
   },
 
   closing: {

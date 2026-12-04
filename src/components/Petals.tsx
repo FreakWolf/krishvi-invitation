@@ -8,7 +8,7 @@ export default function Petals() {
   useEffect(() => setOn(true), []);
   if (!on) return null;
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-30 overflow-hidden motion-reduce:hidden">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[45] overflow-hidden motion-reduce:hidden">
       {Array.from({ length: COUNT }).map((_, i) => (
         <span
           key={i}
