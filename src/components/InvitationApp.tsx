@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import { AudioProvider, useAudio } from "./AudioProvider";
+import { useAudio } from "./AudioProvider";
 import Closing from "./Closing";
 import Hero from "./Hero";
 import Invitation from "./Invitation";
@@ -10,21 +10,23 @@ import Petals from "./Petals";
 import Timeline from "./Timeline";
 import Venue from "./Venue";
 
-function App() {
+export default function InvitationApp() {
   const { start } = useAudio();
   const [opened, setOpened] = useState(false);
 
   const open = useCallback(() => {
-    start(); // plays bell + flute inside the click handler
+    if (opened) return;
+    start(); // bell (once) + flute fade-in, started inside the click so mobile browsers allow it
     setOpened(true);
-    setTimeout(() => document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth", block: "start" }), 700);
-  }, [start]);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => document.getElementById("invitation")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 450);
+  }, [opened, start]);
 
   return (
     <main>
       <Hero opened={opened} onOpen={open} />
       {opened && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
           <Invitation />
           <Timeline />
           <Venue />
@@ -34,13 +36,5 @@ function App() {
       <Petals />
       <MusicPlayer />
     </main>
-  );
-}
-
-export default function InvitationApp() {
-  return (
-    <AudioProvider>
-      <App />
-    </AudioProvider>
   );
 }

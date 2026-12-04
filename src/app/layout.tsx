@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Devanagari, Noto_Serif_Devanagari } from "next/font/google";
+import { Cinzel, Noto_Sans_Devanagari, Noto_Serif_Devanagari } from "next/font/google";
 import { ArtDefs } from "../components/Art";
 import { event } from "../config/event";
 import "./globals.css";
 
 const serif = Noto_Serif_Devanagari({ subsets: ["devanagari", "latin"], weight: ["400", "600", "700", "800"], variable: "--font-serif", display: "swap" });
 const sans = Noto_Sans_Devanagari({ subsets: ["devanagari", "latin"], weight: ["400", "500", "700"], variable: "--font-sans", display: "swap" });
+
+const display = Cinzel({ subsets: ["latin"], weight: ["500", "700", "900"], variable: "--font-display", display: "swap" });
 
 const base =
   event.siteUrl ||
@@ -31,7 +33,7 @@ export const viewport: Viewport = { themeColor: "#762C2C", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hi" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="hi" className={`${serif.variable} ${sans.variable} ${display.variable}`}>
       <body>
         <ArtDefs />
         {children}

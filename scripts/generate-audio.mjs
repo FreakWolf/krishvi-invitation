@@ -1,5 +1,5 @@
 // Synthesises original, royalty-free audio (no third-party samples, so no licence issues).
-// Output: public/audio/background-flute.mp3 and public/audio/temple-bell.mp3
+// Output: public/audio/krishvi-flute.mp3 and public/audio/temple-bell.mp3
 // Replace these files with Pixabay tracks any time (keep the same names).
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -83,5 +83,5 @@ function flute() {
 }
 fs.mkdirSync("public/audio", { recursive: true });
 encode(bell(), "public/audio/temple-bell.mp3");
-encode(flute(), "public/audio/background-flute.mp3");
+encode(flute(), "public/audio/krishvi-flute.mp3");
 console.log("audio generated");

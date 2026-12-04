@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { event } from "../config/event";
-import { Bell, Ganesha, Garland, Mandala, TempleArch, Diya } from "./Art";
+import { Bell, Cradle, Ganesha, Garland, Mandala, TempleArch, Diya } from "./Art";
 
 export default function Hero({ opened, onOpen }: { opened: boolean; onOpen: () => void }) {
   return (
@@ -19,9 +19,19 @@ export default function Hero({ opened, onOpen }: { opened: boolean; onOpen: () =
         <Bell className="absolute right-[24%] top-[12rem] w-5 sm:w-6" delay={1.8} />
       </div>
 
+      {/* soft golden glow behind the name */}
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[22rem] h-72 w-72 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,213,138,.45),transparent_65%)] glow" />
+
+      {/* decorative cradle with diyas */}
+      <div aria-hidden className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-end gap-3 opacity-95">
+        <Diya className="w-9" />
+        <Cradle className="w-28 sm:w-32" />
+        <Diya className="w-9" />
+      </div>
+
       <Garland className="pointer-events-none absolute left-1/2 top-[6.5rem] w-[min(80vw,440px)] -translate-x-1/2" />
 
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8 pb-16 pt-[12.5rem] text-center">
+      <div className="relative z-10 flex w-full max-w-md flex-col items-center px-8 pb-36 pt-[12.5rem] text-center">
         <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="font-serif text-lg font-semibold text-maroon sm:text-xl">
           {event.blessing}
         </motion.p>
@@ -38,7 +48,7 @@ export default function Hero({ opened, onOpen }: { opened: boolean; onOpen: () =
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 1 }} className="my-1">
-          <p className="gold-text font-serif text-[clamp(2.2rem,11.5vw,4.5rem)] font-extrabold leading-tight tracking-[0.06em]">{event.babyName}</p>
+          <p className="gold-text font-display text-[clamp(2.4rem,12vw,4.6rem)] font-black leading-tight tracking-[0.08em]">{event.babyName}</p>
         </motion.div>
 
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }} className="font-serif text-base font-semibold text-forest sm:text-lg">

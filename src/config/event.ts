@@ -9,7 +9,7 @@ export const event = {
   blessing: "॥ श्री गणेशाय नमः ॥",
 
   /** Set your deployed URL (used for sharing / social preview). Falls back to Vercel's URL. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://krishvi-invitation.vercel.app/",
 
   date: {
     /** Calendar date, ISO (year-month-day). */
@@ -32,15 +32,15 @@ export const event = {
     heading: "सप्रेम निमंत्रण",
     paragraphs: [
       "ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से हमारे परिवार में एक नन्ही सी खुशी का आगमन हुआ है।",
-      "हमारे लाडले/लाडली {name} के शुभ नामकरण संस्कार के पावन अवसर पर आयोजित मंगलमय कार्यक्रम में आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है।",
-      "आप सपरिवार पधारकर इस शुभ अवसर की शोभा बढ़ाएं एवं {name} को अपना स्नेह और आशीर्वाद प्रदान करें।",
+      "हमारी {name} के शुभ नामकरण संस्कार के पावन अवसर पर आयोजित मंगलमय कार्यक्रम में आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है।",
+      "आप सपरिवार पधारकर {name} को अपना स्नेह एवं आशीर्वाद प्रदान करें।",
     ],
     invitedBy: "सादर आमंत्रित:",
   },
 
   /** `start` / `end` are 24h "HH:MM" and drive the calendar entry. `end` is optional. */
   schedule: [
-    { icon: "puja", label: "09:00 AM – 11:00 AM", title: "पूजा एवं नामकरण संस्कार", start: "09:00", end: "11:00" },
+    { icon: "puja", label: "09:00 AM – 11:00 AM", title: "शुभ नामकरण संस्कार एवं पूजा", start: "09:00", end: "11:00" },
     { icon: "kirtan", label: "12:00 PM – 01:00 PM", title: "भजन एवं कीर्तन", start: "12:00", end: "13:00" },
     { icon: "bhoj", label: "01:20 PM onwards", title: "स्नेह भोज", start: "13:20", end: "15:00" },
   ] as const,
@@ -56,20 +56,18 @@ export const event = {
       "Karnataka 560032",
     ],
     mapsUrl: "https://maps.app.goo.gl/4N1iQYqsrtUiNJoo6",
-    mapsButton: "Google Maps पर रास्ता देखें",
+    mapsButton: "मानचित्र में स्थान देखें",
   },
 
   closing: {
-    line1: "आपकी उपस्थिति ही हमारा सौभाग्य है।",
-    line2: "सपरिवार पधारकर {name} को अपना स्नेह, शुभकामनाएं एवं आशीर्वाद प्रदान करें।",
-    invited: "सादर आमंत्रित",
-    family: "समस्त परिवार",
+    line1: "आपकी उपस्थिति हमारे लिए सौभाग्य की बात होगी।",
+    line2: "{name} को अपना स्नेह एवं आशीर्वाद प्रदान करें।",
     end: "॥ शुभम भवतु ॥",
   },
 
   share: {
     /** WhatsApp message. {url} is replaced by the page link. */
-    message: "॥ श्री गणेशाय नमः ॥\n{name} के शुभ नामकरण संस्कार में आपका हार्दिक स्वागत है।\n📅 {date}\n\nआमंत्रण देखें: {url}",
+    message: "॥ श्री गणेशाय नमः ॥\n\nसप्रेम निमंत्रण\n\nहमारे परिवार में आयोजित {name} के शुभ नामकरण संस्कार में आप सपरिवार सादर आमंत्रित हैं।\n\nदिनांक: सोमवार, 7 दिसंबर 2026\n\nसमय: प्रातः 09:00 बजे से\n\nस्थान: {address}\n\nआपकी उपस्थिति एवं आशीर्वाद की प्रतीक्षा रहेगी।\n\n{url}",
     /** Optional: RSVP phone number with country code, digits only (e.g. "919876543210"). Empty = share-picker. */
     rsvpPhone: "",
     rsvpMessage: "नमस्ते 🙏 हम {name} के शुभ नामकरण संस्कार ({date}) में अवश्य उपस्थित होंगे।",
@@ -81,10 +79,10 @@ export const event = {
   },
 
   audio: {
-    music: "/audio/background-flute.mp3",
+    music: "/audio/krishvi-flute.mp3",
     bell: "/audio/temple-bell.mp3",
     /** 0 to 1 */
-    volume: 0.25,
+    volume: 0.18,
   },
 };
 

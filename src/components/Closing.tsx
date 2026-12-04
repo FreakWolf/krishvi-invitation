@@ -35,9 +35,7 @@ export default function Closing() {
       <Reveal className="mx-auto max-w-md text-center">
         <h2 id="close-h" className="font-serif text-2xl font-bold leading-snug text-maroon">{c.line1}</h2>
         <Divider className="mx-auto my-3 w-40" />
-        <p className="leading-8 text-maroon/90">{fill(c.line2)}</p>
-        <p className="mt-5 text-sm text-forest">{c.invited}</p>
-        <p className="font-serif text-xl font-bold text-maroon">{c.family}</p>
+        <p className="text-lg leading-8 text-maroon/90">{fill(c.line2)}</p>
       </Reveal>
 
       <Reveal className="relative mx-auto mt-8 max-w-sm md:max-w-md">
