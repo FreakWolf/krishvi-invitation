@@ -21,10 +21,10 @@ export const event = {
 
   /** Placeholders: replace with real names. Leave "" to show the bracketed placeholder text. */
   family: {
-    parents: "",
-    parentsPlaceholder: "[माता-पिता के नाम]",
-    familyName: "",
-    familyPlaceholder: "[समस्त परिवार]",
+    // parents: "",
+    // parentsPlaceholder: "[माता-पिता के नाम]",
+    // familyName: "",
+    // familyPlaceholder: "[समस्त परिवार]",
   },
 
   /** Hindi invitation text. Use {name} for the baby's name. */
@@ -35,7 +35,7 @@ export const event = {
       "हमारी {name} के शुभ नामकरण संस्कार के पावन अवसर पर आयोजित मंगलमय कार्यक्रम में आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है।",
       "आप सपरिवार पधारकर {name} को अपना स्नेह एवं आशीर्वाद प्रदान करें।",
     ],
-    invitedBy: "सादर आमंत्रित:",
+    // invitedBy: "सादर आमंत्रित:",
   },
 
   /** `start` / `end` are 24h "HH:MM" and drive the calendar entry. `end` is optional. */
@@ -50,12 +50,12 @@ export const event = {
     /** No venue name was provided; add one here if wanted, e.g. "xyz Hall". */
     name: "",
     lines: [
-      "103, 1st FLOOR, 1st Main Rd,",
+      "103, 1st FLOOR, Radiont Manor, 1st Main Rd,",
       "Muthappa Block, Ganga Nagar Extension,",
       "RT Nagar, Bengaluru,",
       "Karnataka 560032",
     ],
-    mapsUrl: "https://maps.app.goo.gl/4N1iQYqsrtUiNJoo6",
+    mapsUrl: "https://maps.app.goo.gl/E4XL7qWdD63mBZqM6",
     mapsButton: "Google Maps पर दिशा देखें",
   },
 

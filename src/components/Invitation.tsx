@@ -6,7 +6,7 @@ import { ArchFrame, GarlandBand } from "./Frames";
 import Reveal from "./Reveal";
 
 export default function Invitation() {
-  const { invitation, family } = event;
+  const { invitation } = event;
   return (
     <section id="invitation" className="relative overflow-hidden px-5 pb-20 pt-32 paper sm:pt-36">
       <GarlandBand className="absolute inset-x-0 top-0 h-24 sm:h-28" />
@@ -33,10 +33,6 @@ export default function Invitation() {
                 <p key={i}>{p.split("{name}").flatMap((part, j, arr) => (j < arr.length - 1 ? [part, <strong key={j} className="font-display tracking-widest text-maroon">{event.babyName}</strong>] : [part]))}</p>
               ))}
             </div>
-            <Divider className="mx-auto my-5 w-40" />
-            <p className="text-sm text-forest">{invitation.invitedBy}</p>
-            <p className="mt-1 font-serif text-xl font-bold text-maroon">{family.parents || family.parentsPlaceholder}</p>
-            <p className="font-serif text-lg font-semibold text-maroon">{family.familyName || family.familyPlaceholder}</p>
           </motion.div>
         </div>
       </div>
