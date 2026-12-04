@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: #fff8eb;
+  color: #4a2020;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+h1, h2, h3, .font-serif { font-family: var(--font-serif), serif; }
+
+.gold-text {
+  background: linear-gradient(180deg, #e8c878 0%, #c49a45 45%, #8f6a22 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.paper {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(196,154,69,.10), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(118,44,44,.06), transparent 45%),
+    #fff8eb;
+}
+.card-royal {
+  background: linear-gradient(#fffaf0, #f6ebd8);
+  border: 1.5px solid #c49a45;
+  box-shadow: 0 0 0 5px #fff8eb, 0 0 0 6.5px rgba(196,154,69,.55), 0 18px 40px -18px rgba(118,44,44,.35);
+}
+.btn-gold {
+  background: linear-gradient(180deg, #d9b25e, #b3862f);
+  color: #3d1414; border: 1px solid #8f6a22;
+  box-shadow: 0 6px 18px -6px rgba(118,44,44,.5), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-maroon { background: #762c2c; color: #fff8eb; border: 1px solid #5a1f1f; }
+.btn-outline { background: transparent; color: #762c2c; border: 1.5px solid #c49a45; }
+.btn-gold:active, .btn-maroon:active, .btn-outline:active { transform: scale(.97); }
+.btn-gold:focus-visible, .btn-maroon:focus-visible, .btn-outline:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid #34513b; outline-offset: 2px;
+}
+
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes flicker { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .75; transform: scale(.92) translateY(1px); } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes fall {
+  0% { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 0; }
+  10% { opacity: .85; } 90% { opacity: .7; }
+  100% { transform: translate3d(var(--dx, 40px),110vh,0) rotate(540deg); opacity: 0; }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.sway { transform-origin: 50% 0; animation: sway 4.5s ease-in-out infinite; }
+.flame { transform-origin: 50% 90%; animation: flicker 1.6s ease-in-out infinite; }
+.glow { animation: glow 3s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 120s linear infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
