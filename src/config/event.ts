@@ -55,7 +55,7 @@ export const event = {
       "RT Nagar, Bengaluru,",
       "Karnataka 560032",
     ],
-    mapsUrl: "https://maps.app.goo.gl/E4XL7qWdD63mBZqM6",
+    mapsUrl: "https://maps.app.goo.gl/xB7Thiwx4tVGVSfw8",
     mapsButton: "Google Maps पर दिशा देखें",
   },
 
