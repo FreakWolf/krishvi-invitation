@@ -13,6 +13,7 @@ body {
 h1, h2, h3, .font-serif { font-family: var(--font-serif), serif; }
 
 .gold-text {
+  padding-block: 0.28em 0.14em; line-height: 1.5;
   background: linear-gradient(180deg, #e8c878 0%, #c49a45 45%, #8f6a22 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -62,6 +63,7 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif), serif; }
 
 /* ---- premium finishing ---- */
 .foil {
+  padding-block: 0.28em 0.14em; line-height: 1.5;
   background: linear-gradient(180deg, #fff3c4 0%, #f0d58a 28%, #c49a45 58%, #8f6a22 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 6px rgba(0,0,0,.45));

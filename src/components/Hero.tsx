@@ -37,7 +37,7 @@ export default function Hero({ onOpen }: { onOpen: () => void }) {
           <motion.h1 {...rise(0.7)} className="mt-5 font-serif text-xl font-bold text-ivory sm:text-2xl">{event.title}</motion.h1>
           <motion.p {...rise(0.85)} className="mt-1.5 text-sm text-[#ead9b8]/85 sm:text-base">{event.tagline}</motion.p>
 
-          <h2 className="foil mt-2 font-display text-[clamp(2.4rem,min(13vw,9.5svh),4.8rem)] font-black leading-tight tracking-[0.1em]" aria-label={event.babyName}>
+          <h2 className="foil mt-2 font-display text-[clamp(2.4rem,min(13vw,9.5svh),4.8rem)] font-black !py-0 !leading-tight tracking-[0.1em]" aria-label={event.babyName}>
             {event.babyName.split("").map((ch, i) => (
               <motion.span key={i} aria-hidden className="inline-block" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1 + i * 0.09, ease: "easeOut" }}>
                 {ch}
